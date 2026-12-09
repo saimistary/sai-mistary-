@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+  --font-backdrop: 'Barlow Condensed', 'Anton', Impact, 'Arial Narrow', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #2b040c;
+  color: #ffffff;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #2b040c;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(226, 185, 91, 0.35);
+  color: #ffffff;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-backdrop {
+  font-family: var(--font-backdrop);
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.pill-reveal {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-backdrop-stage {
+  --tx: 0px;
+  --ty: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+  --scale: 1.02;
+  --base-x: 0%;
+  --spot-x: 50%;
+  --spot-y: 50%;
+}
+
+.hero-backdrop-motion {
+  transform: perspective(1200px)
+    translate3d(calc(var(--base-x) + var(--tx)), var(--ty), 0)
+    rotateX(var(--rx))
+    rotateY(var(--ry))
+    scale(var(--scale));
+  will-change: transform;
+}
+
+.hero-stage-frame {
+  width: max(100vw, calc(100vh * 2034 / 1144));
+  height: max(100vh, calc(100vw * 1144 / 2034));
+}
+
+.hero-cursor-glow {
+  background: radial-gradient(
+    520px circle at var(--spot-x) var(--spot-y),
+    rgba(175, 235, 255, 0.16),
+    rgba(220, 40, 68, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+.section-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 25%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 100%
+  );
+}
+
+@keyframes chaos-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-chaos-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chaos-ring-spin 11s linear infinite;
+}
+
+.animate-chaos-ring-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chaos-ring-spin 7.5s linear infinite reverse;
+}
+
+@keyframes chaos-throw-burst {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+}
+
+.animate-chaos-throw-burst {
+  animation: chaos-throw-burst 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chaos-ring,
+  .animate-chaos-ring-reverse,
+  .animate-chaos-throw-burst {
+    animation: none !important;
+  }
+}
+
+@media (pointer: fine) {
+  .cap-cursor-active,
+  .cap-cursor-active * {
+    cursor: none !important;
+  }
+}
